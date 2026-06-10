@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agro Forte, Futuro Sustentável - Agrinho</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter para leitura limpa e Playfair para títulos elegantes -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Ícones -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            white: '#FFFFFF',
+                            pinkLight: '#FFF0F2',  // Rosa clarinho de fundo
+                            pinkMedium: '#FBCFE8', // Rosa médio para destaques suaves
+                            pinkDark: '#9D174D',   // Rosa escuro para excelente contraste de leitura
+                            silverLight: '#F1F5F9',// Prateado muito claro
+                            silver: '#94A3B8',     // Prata/Slate médio
+                            silverDark: '#475569', // Prata escuro / Chumbo
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .silver-gradient {
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 50%, #CBD5E1 100%);
+        }
+        .pink-silver-gradient {
+            background: linear-gradient(135deg, #FFF0F2 0%, #F1F5F9 100%);
+        }
+        .custom-shadow {
+            box-shadow: 0 10px 30px -10px rgba(157, 23, 77, 0.08);
+        }
+        .silver-border {
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-brand-white text-brand-silverDark font-sans min-h-screen selection:bg-brand-pinkMedium selection:text-brand-pinkDark">
+
+    <!-- Navegação -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/60 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-brand-pinkDark to-brand-silver flex items-center justify-center text-white font-bold shadow-md">
+                        🌱
+                    </div>
+                    <div>
+                        <span class="font-serif text-lg md:text-xl font-bold tracking-tight text-brand-pinkDark">Futuro Sustentável</span>
+                        <p class="text-[10px] tracking-wider text-brand-silver font-semibold uppercase">Equilíbrio & Produção</p>
+                    </div>
+                </div>
+
+                <!-- Links Desktop -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#proposito" class="text-sm font-medium hover:text-brand-pinkDark transition-colors">Propósito</a>
+                    <a href="#simulador" class="text-sm font-medium hover:text-brand-pinkDark transition-colors">O Equilíbrio</a>
+                    <a href="#dados" class="text-sm font-medium hover:text-brand-pinkDark transition-colors">Dados & Órgãos</a>
+                    <a href="#praticas" class="text-sm font-medium hover:text-brand-pinkDark transition-colors">Práticas Sustentáveis</a>
+                    <a href="#quiz" class="text-sm font-medium hover:text-brand-pinkDark transition-colors">Quiz</a>
+                </div>
+
+                <!-- Botão CTA -->
+                <div class="hidden md:flex">
+                    <a href="#quiz" class="px-5  py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase text-brand-pinkDark bg-brand-pinkLight border border-brand-pinkMedium hover:bg-brand-pinkDark hover:text-white transition-all duration-300 shadow-sm">
+                        Testar Conhecimento
+                    </a>
+                </div>
+
+                <!-- Hamburguer Mobile -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg hover:bg-brand-pinkLight text-brand-pinkDark focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </</button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-brand-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-3 transition-all duration-300">
+            <a href="#proposito" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-brand-pinkLight hover:text-brand-pinkDark">Propósito</a>
+            <a href="#simulador" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-brand-pinkLight hover:text-brand-pinkDark">O Equilíbrio</a>
+            <a href="#dados" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-brand-pinkLight hover:text-brand-pinkDark">Dados & Órgãos</a>
+            <a href="#praticas" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-brand-pinkLight hover:text-brand-pinkDark">Práticas Sustentáveis</a>
+            <a href="#quiz" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-medium hover:bg-brand-pinkLight hover:text-brand-pinkDark">Quiz</a>
+            <a href="#quiz" onclick="toggleMobileMenu()" class="block text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-pinkDark hover:bg-brand-pinkDark/90 transition-all">Começar o Quiz</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Destaque Principal) -->
+    <header class="relative overflow-hidden pt-12 pb-24 lg:pt-20 lg:pb-32 pink-silver-gradient">
+        <!-- Elementos Geométricos Prateados e Rosas no Fundo -->
+        <div class="absolute top-10 left-10 w-72 h-72 rounded-full bg-brand-pinkMedium/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-brand-silver/10 blur-3xl pointer-events-none"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Conteúdo de Texto -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/80 border border-brand-pinkMedium text-brand-pinkDark text-xs font-semibold uppercase tracking-wider custom-shadow">
+                        <span class="flex h-2 w-2 rounded-full bg-brand-pinkDark animate-ping"></span>
+                        Agrinho 2026 • Agro Sustentável
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-slate-800 leading-tight">
+                        Agro Forte, <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-pinkDark via-brand-pinkDark to-brand-silver font-style: italic">Futuro Sustentável</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-brand-silverDark max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                        Como garantir o alimento na mesa de milhões de pessoas sem esgotar as riquezas do nosso planeta? Descubra o equilíbrio ideal recomendado pela <strong>EMBRAPA</strong>, <strong>IBAMA</strong> e <strong>MMA</strong>.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#simulador" class="w-full sm:w-auto text-center px-8 py-4 bg-brand-pinkDark text-white font-medium rounded-full hover:bg-brand-pinkDark/90 shadow-lg hover:shadow-pink-800/10 transition-all transform hover:-translate-y-0.5 duration-200">
+                            Simular o Equilíbrio
+                        </a>
+                        <a href="#dados" class="w-full sm:w-auto text-center px-8 py-4 bg-white text-slate-700 font-medium rounded-full hover:bg-brand-pinkLight border border-slate-300 transition-all duration-200">
+                            Ver Dados Reais
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Ilustração Interativa / Card Visual -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-sm sm:max-w-md bg-white rounded-3xl p-8 shadow-xl border border-slate-100/80 custom-shadow">
+                        <!-- Medalha de Conexão -->
+                        <div class="absolute -top-5 -right-5 w-16 h-16 rounded-2xl silver-gradient border border-white flex flex-col items-center justify-center text-brand-pinkDark shadow-lg">
+                            <i class="fa-solid fa-scale-balanced text-xl"></i>
+                            <span class="text-[9px] font-bold uppercase mt-1">100%</span>
+                        </div>
+
+                        <div class="space-y-6">
+                            <span class="text-xs uppercase tracking-widest text-brand-silver font-bold">Conceito Agrinho</span>
+                            <div class="p-5 rounded-2xl bg-brand-pinkLight border border-brand-pinkMedium/40">
+                                <h3 class="font-serif font-bold text-brand-pinkDark text-lg mb-2">🌿 Produzir e Preservar</h3>
+                                <p class="text-xs text-brand-silverDark leading-relaxed">
+                                    O Brasil é uma das maiores potências agropecuárias globais, e o segredo para manter essa liderança está no respeito absoluto ao Código Florestal e à biodiversidade.
+                                </p>
+                            </div>
+                            
+                            <!-- Estatística Rápida -->
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/60 text-center">
+                                    <span class="block text-2xl font-bold text-slate-800">66%</span>
+                                    <span class="text-[10px] text-brand-silver uppercase font-semibold">Vegetação Preservada</span>
+                                </div>
+                                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/60 text-center">
+                                    <span class="block text-2xl font-bold text-brand-pinkDark">1º</span>
+                                    <span class="text-[10px] text-brand-silver uppercase font-semibold">Tecnologia Tropical</span>
+                                </div>
+                            </div>
+                            
+                            <p class="text-[11px] text-center text-brand-silver italic">
+                                Fonte dos dados estruturados: EMBRAPA territorial.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Propósito / Introdução -->
+    <section id="proposito" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4">
+                <span class="text-xs uppercase font-bold tracking-widest text-brand-pinkDark bg-brand-pinkLight px-3 py-1 rounded-full">Nossa Missão</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-800">Sustentabilidade não é freio, é o motor do Agro</h2>
+                <p class="text-slate-500 font-light text-base sm:text-lg">
+                    Conscientizar as novas gerações e a sociedade urbana é vital. O produtor rural não é o inimigo das florestas; as melhores práticas mostram que quem produz também protege.
+                </p>
+            </div>
+
+            <!-- Três Pilares Principais -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+                <!-- Pilar 1 -->
+                <div class="bg-brand-pinkLight/30 border border-brand-pinkMedium/30 rounded-2xl p-8 hover:translate-y-[-4px] transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-pinkDark text-white flex items-center justify-center text-xl mb-6 shadow-md">
+                        <i class="fa-solid fa-wheat-awn"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">Produtividade Inteligente</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Aumento de safra focado no ganho de produtividade vertical (produzir mais no mesmo espaço já desmatado) com uso de tecnologia de ponta da Embrapa.
+                    </p>
+                </div>
+
+                <!-- Pilar 2 -->
+                <div class="bg-slate-50 border border-slate-200/60 rounded-2xl p-8 hover:translate-y-[-4px] transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-slate-300 text-slate-700 flex items-center justify-center text-xl mb-6 shadow-md">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">Manejo Hídrico & Solo</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Conservação de nascentes, bacias hidrográficas e adoção do plantio direto, evitando a erosão e economizando água no sistema de irrigação.
+                    </p>
+                </div>
+
+                <!-- Pilar 3 -->
+                <div class="bg-brand-pinkLight/30 border border-brand-pinkMedium/30 rounded-2xl p-8 hover:translate-y-[-4px] transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-pinkDark text-white flex items-center justify-center text-xl mb-6 shadow-md">
+                        <i class="fa-solid fa-tree"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">Preservação Legal</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Respeito à Reserva Legal e Áreas de Preservação Permanente (APPs) fiscalizadas pelo IBAMA, assegurando o lar da nossa fauna e flora.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulador do Equilíbrio (Funcionalidade Interativa Exclusiva) -->
+    <section id="simulador" class="py-20 bg-brand-pinkLight/20 border-y border-slate-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Descrição do Simulador -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-bold uppercase text-brand-pinkDark tracking-widest">Ferramenta Educativa</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-800">Simulador de Decisão do Produtor</h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                        Ajuste o nível de investimento em <strong>tecnologia produtiva</strong> e <strong>conservação ambiental</strong> abaixo e veja em tempo real as projeções de rentabilidade e integridade ecológica recomendadas pela Embrapa e MMA.
+                    </p>
+                    <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs text-brand-silverDark">
+                        <i class="fa-solid fa-circle-info text-brand-pinkDark mr-1"></i>
+                        <strong>Desafio:</strong> Tente encontrar a proporção exata para alcançar a medalha de <strong>Equilíbrio Máximo (Futuro Sustentável)</strong>!
+                    </div>
+                </div>
+
+                <!-- Painel do Simulador Físico/Interativo -->
+                <div class="lg:col-span-7 bg-white rounded-3xl p-8 shadow-xl border border-slate-200/80 custom-shadow">
+                    <!-- Balança Visual -->
+                    <div class="flex justify-between items-center mb-8 pb-6 border-b border-slate-100">
+                        <div class="text-center">
+                            <span class="text-xs uppercase text-brand-silver font-bold">Produção</span>
+                            <div id="statusProducao" class="text-xl font-bold text-slate-700">Média (50%)</div>
+                        </div>
+                        <!-- Ícone Dinâmico da Balança -->
+                        <div class="w-16 h-16 rounded-full bg-brand-pinkLight flex items-center justify-center text-brand-pinkDark text-2xl animate-pulse">
+                            <i id="balancaIcon" class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <div class="text-center">
+                            <span class="text-xs uppercase text-brand-silver font-bold">Conservação</span>
+                            <div id="statusConservacao" class="text-xl font-bold text-slate-700">Média (50%)</div>
+                        </div>
+                    </div>
+
+                    <!-- Sliders -->
+                    <div class="space-y-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-600 mb-2">
+                                <span>🚜 Intensidade de Cultivo (Tecnologia/Uso da Terra)</span>
+                                <span id="valProd">50%</span>
+                            </div>
+                            <input type="range" id="sliderProd" min="0" max="100" value="50" oninput="atualizarSimulador()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-brand-pinkDark">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-600 mb-2">
+                                <span>🌳 Investimento em Preservação & Práticas Verdes</span>
+                                <span id="valPres">50%</span>
+                            </div>
+                            <input type="range" id="sliderPres" min="0" max="100" value="50" oninput="atualizarSimulador()" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-400">
+                        </div>
+                    </div>
+
+                    <!-- Caixa de Diagnóstico Dinâmico -->
+                    <div id="caixaFeedback" class="mt-8 p-5 rounded-2xl bg-brand-pinkLight border border-brand-pinkMedium/60 transition-all duration-300">
+                        <div class="flex items-start gap-4">
+                            <div class="text-2xl mt-1" id="diagEmoji">🌟</div>
+                            <div>
+                                <h4 class="font-bold text-brand-pinkDark text-sm" id="diagTitulo">Perfeito Equilíbrio Ecológico e Comercial!</h4>
+                                <p class="text-xs text-brand-silverDark mt-1 leading-relaxed" id="diagTxt">
+                                    Parabéns! Você alcançou o verdadeiro Agro Forte e Futuro Sustentável. A produtividade é alta graças aos bioinsumos e a floresta se mantém intacta capturando carbono.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Dados Confiáveis e Órgãos Públicos (EMBRAPA, IBAMA, MMA) -->
+    <section id="dados" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto space-y-4 mb-16">
+                <span class="text-xs uppercase font-bold tracking-widest text-brand-pinkDark bg-brand-pinkLight px-3 py-1 rounded-full">Base de Conhecimento</span>
+                <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-800">O que dizem as Autoridades no Assunto?</h2>
+                <p class="text-slate-500 font-light text-sm sm:text-base">
+                    Dados coletados diretamente de relatórios públicos e diretrizes da Embrapa, Ministério do Meio Ambiente e órgãos de controle florestal.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Card EMBRAPA -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 hover:border-brand-pinkMedium transition-all duration-300 custom-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-bold text-brand-pinkDark tracking-widest uppercase">Tecnologia & Ciência</span>
+                            <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 rounded-md text-slate-600">EMBRAPA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">Ciência que alimenta o mundo</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                            Pesquisas mostram que o Brasil utiliza apenas cerca de <strong>30%</strong> de seu território para a agropecuária, enquanto mantém mais de <strong>60%</strong> de vegetação nativa preservada de forma exemplar.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
+                                <span class="text-slate-500">Tecnologia Poupa-Terra</span>
+                                <span class="font-bold text-slate-800">Evita desmate</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
+                                <span class="text-slate-500">Fixação Biológica de Nitrogênio</span>
+                                <span class="font-bold text-slate-800">Menos fertilizante</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <p class="text-[10px] text-brand-silver italic">"Ciência tropical para o mundo" - Diretrizes Embrapa</p>
+                    </div>
+                </div>
+
+                <!-- Card MMA -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 hover:border-brand-pinkMedium transition-all duration-300 custom-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-bold text-brand-pinkDark tracking-widest uppercase">Políticas Públicas</span>
+                            <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 rounded-md text-slate-600">MMA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">Ministério do Meio Ambiente</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                            Apoia o <strong>Plano ABC+ (Agricultura de Baixa Emissão de Carbono)</strong>, que financia produtores dispostos a adotar manejos agrícolas regenerativos, reduzindo o aquecimento global.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
+                                <span class="text-slate-500">Plano ABC+</span>
+                                <span class="font-bold text-slate-800">Meta Descarbonizar</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
+                                <span class="text-slate-500">Recuperação de Pastagens</span>
+                                <span class="font-bold text-slate-800">+ de 15 milhões ha</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <p class="text-[10px] text-brand-silver italic">"Mudança Climática e Transição Verde" - MMA</p>
+                    </div>
+                </div>
+
+                <!-- Card IBAMA -->
+                <div class="bg-white rounded-3xl p-8 border border-slate-200 hover:border-brand-pinkMedium transition-all duration-300 custom-shadow flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-xs font-bold text-brand-pinkDark tracking-widest uppercase">Fiscalização & Rigor</span>
+                            <span class="px-2.5 py-1 text-[10px] font-bold bg-slate-100 rounded-md text-slate-600">IBAMA</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-slate-800 mb-4">Garantia do Código Florestal</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-6">
+                            Responsável por auditar, fiscalizar e garantir o cumprimento do Cadastro Ambiental Rural (CAR). O agro de verdade não compactua com a ilegalidade.
+                        </p>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
+                                <span class="text-slate-500">Cadastro Ambiental (CAR)</span>
+                                <span class="font-bold text-slate-800">Mapeamento Georreferenciado</span>
+                            </div>
+                            <div class="flex justify-between items-center text-xs pb-2 border-b border-slate-100">
+                                <span class="text-slate-500">Combate a focos de incêndio</span>
+                                <span class="font-bold text-slate-800">Defesa Ativa</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-slate-100">
+                        <p class="text-[10px] text-brand-silver italic">"Proteger a biodiversidade para o futuro" - IBAMA</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Práticas Sustentáveis em Destaque -->
+    <section id="praticas" class="py-20 bg-brand-pinkLight/20 border-t border-slate-200/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-12 mb-16">
+                <div class="max-w-2xl space-y-4">
+                    <span class="text-xs font-bold uppercase text-brand-pinkDark tracking-widest">Guia de Práticas Modernas</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-800">As 4 Tecnologias que estão revolucionando o Campo</h2>
+                    <p class="text-sm text-slate-600">
+                        Soluções práticas desenhadas pela pesquisa nacional que provam que sustentabilidade traz riqueza para o produtor e oxigênio para as cidades.
+                    </p>
+                </div>
+                <!-- Mini Distintivo -->
+                <div class="hidden lg:flex items-center gap-3 px-6 py-4 rounded-2xl bg-white border border-slate-200">
+                    <span class="text-3xl">🛡️</span>
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-800">Agro 100% Protegido</h4>
+                        <p class="text-[10px] text-slate-500">Segurança alimentar garantida.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid de Práticas -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Prática 1 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/60 custom-shadow hover:border-brand-pinkMedium transition-all">
+                    <span class="text-3xl">🌳🐃🌽</span>
+                    <h3 class="font-bold text-slate-800 mt-4 mb-2">ILPF</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Integração Lavoura-Pecuária-Floresta. Consiste em plantar grãos, criar gado e plantar árvores na mesma área. O gado aproveita a sombra, as árvores capturam carbono e o solo regenera.
+                    </p>
+                </div>
+
+                <!-- Prática 2 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/60 custom-shadow hover:border-brand-pinkMedium transition-all">
+                    <span class="text-3xl">🪲🍂🌱</span>
+                    <h3 class="font-bold text-slate-800 mt-4 mb-2">Bioinsumos</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Utilização de insetos benéficos, fungos e bactérias naturais no combate às pragas, eliminando radicalmente a necessidade de defensivos químicos artificiais pesados.
+                    </p>
+                </div>
+
+                <!-- Prática 3 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/60 custom-shadow hover:border-brand-pinkMedium transition-all">
+                    <span class="text-3xl">🛰️🚜📱</span>
+                    <h3 class="font-bold text-slate-800 mt-4 mb-2">Agricultura de Precisão</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Uso de GPS, drones e inteligência de dados para aplicar adubo e água somente onde a planta realmente necessita, evitando desperdícios hídricos e de insumos.
+                    </p>
+                </div>
+
+                <!-- Prática 4 -->
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/60 custom-shadow hover:border-brand-pinkMedium transition-all">
+                    <span class="text-3xl">🌾🔄🌱</span>
+                    <h3 class="font-bold text-slate-800 mt-4 mb-2">Plantio Direto</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">
+                        Semear diretamente sobre a palha da colheita anterior sem revolver a terra. Isso preserva a umidade do solo, evita poeira/erosão e aprisiona gases de efeito estufa.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quiz Interativo (Agro-Sustentável) -->
+    <section id="quiz" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            
+            <div class="bg-brand-pinkLight rounded-3xl p-8 sm:p-12 border border-brand-pinkMedium/60 custom-shadow">
+                <div class="text-center max-w-xl mx-auto space-y-4 mb-10">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brand-pinkDark bg-white px-3 py-1.5 rounded-full shadow-sm">
+                        Desafio Interativo
+                    </span>
+                    <h2 class="text-3xl font-serif font-bold text-slate-800">Quiz Agrinho: O quanto você domina sobre Agro Sustentável?</h2>
+                    <p class="text-xs text-slate-500">
+                        Teste seus conhecimentos para espalhar consciência ecológica em sua escola, família e comunidade!
+                    </p>
+                </div>
+
+                <!-- Container Principal do Quiz -->
+                <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                    <!-- Barra de Progresso -->
+                    <div class="w-full bg-slate-100 rounded-full h-2 mb-6">
+                        <div id="progressoQuiz" class="bg-brand-pinkDark h-2 rounded-full transition-all duration-300" style="width: 20%;"></div>
+                    </div>
+
+                    <!-- Pergunta -->
+                    <div id="perguntaArea" class="space-y-6">
+                        <span id="numPergunta" class="text-xs font-bold text-brand-pinkDark uppercase tracking-wider">Pergunta 1 de 5</span>
+                        <h3 id="textoPergunta" class="text-base sm:text-lg font-bold text-slate-800 leading-snug">
+                            Qual dessas instituições é a principal responsável pelo desenvolvimento de tecnologias agropecuárias tropicais no Brasil?
+                        </h3>
+
+                        <!-- Alternativas -->
+                        <div id="alternativasContainer" class="space-y-3">
+                            <button onclick="responder(0)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-pinkMedium hover:bg-brand-pinkLight/30 transition-all text-sm font-medium">
+                                A) IBAMA
+                            </button>
+                            <button onclick="responder(1)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-pinkMedium hover:bg-brand-pinkLight/30 transition-all text-sm font-medium">
+                                B) EMBRAPA
+                            </button>
+                            <button onclick="responder(2)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-pinkMedium hover:bg-brand-pinkLight/30 transition-all text-sm font-medium">
+                                C) Ministério das Cidades
+                            </button>
+                            <button onclick="responder(3)" class="w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-pinkMedium hover:bg-brand-pinkLight/30 transition-all text-sm font-medium">
+                                D) Organização das Nações Unidas
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tela de Resultados (Oculta por padrão) -->
+                    <div id="resultadoArea" class="hidden text-center space-y-6 py-6">
+                        <div class="w-20 h-20 bg-brand-pinkLight rounded-full flex items-center justify-center text-4xl mx-auto text-brand-pinkDark">
+                            🎉
+                        </div>
+                        <h3 class="text-2xl font-serif font-bold text-slate-800">Parabéns por concluir o teste!</h3>
+                        <p class="text-sm text-slate-600 max-w-md mx-auto">
+                            Você concluiu o teste sobre o Agro forte e futuro sustentável. Compartilhe esse conhecimento para nos ajudar a conscientizar mais pessoas!
+                        </p>
+                        <div class="bg-brand-pinkLight/60 border border-brand-pinkMedium/40 p-5 rounded-2xl max-w-sm mx-auto">
+                            <span class="block text-xs uppercase text-brand-silver font-bold">Sua Pontuação</span>
+                            <span id="scoreTexto" class="text-4xl font-black text-brand-pinkDark">5 / 5</span>
+                            <p id="msgDesempenho" class="text-xs text-slate-500 mt-2 font-medium">Você é um verdadeiro guardião do agro sustentável!</p>
+                        </div>
+                        <button onclick="reiniciarQuiz()" class="px-6 py-2.5 rounded-full text-xs font-semibold text-brand-pinkDark bg-brand-pinkLight border border-brand-pinkMedium hover:bg-brand-pinkDark hover:text-white transition-all">
+                            Refazer o Quiz
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Conscientização e Chamada para Ação para a Sociedade -->
+    <section class="py-20 pink-silver-gradient border-t border-slate-200/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Imagem Simbólica / Box Ilustrativo -->
+                <div class="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+                    <div class="relative bg-white rounded-3xl p-8 border border-slate-100 shadow-xl custom-shadow max-w-md">
+                        <div class="space-y-4">
+                            <div class="h-10 w-10 rounded-xl bg-brand-pinkLight flex items-center justify-center text-xl text-brand-pinkDark">
+                                💡
+                            </div>
+                            <h3 class="font-serif font-bold text-slate-800 text-lg">Como o cidadão urbano apoia o agro sustentável?</h3>
+                            <ul class="space-y-3 text-xs text-slate-600">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-pinkDark font-bold">✔</span>
+                                    <span>Consuma alimentos com certificações de origem ambiental (selos verdes).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-pinkDark font-bold">✔</span>
+                                    <span>Combata o desperdício de alimentos em casa (isso diminui a pressão por expandir terras agrícolas).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-brand-pinkDark font-bold">✔</span>
+                                    <span>Divulgue informações científicas comprovadas em vez de mitos contra o produtor rural.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Apelo Final de Texto -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6 text-center lg:text-left">
+                    <span class="text-xs font-bold uppercase text-brand-pinkDark tracking-widest">O Futuro Começa Agora</span>
+                    <h2 class="text-3xl sm:text-4xl font-serif font-bold text-slate-800">Faça parte desta transformação sustentável</h2>
+                    <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-light">
+                        O equilíbrio entre a mesa farta e a floresta de pé não é apenas uma utopia; já é realidade de milhares de produtores que aplicam rigorosamente as tecnologias nacionais brasileiras de baixo carbono. Juntos pelo projeto Agrinho, podemos consolidar um legado inabalável para o nosso amanhã.
+                    </p>
+                    <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                        <a href="https://www.embrapa.br" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full text-xs font-semibold uppercase bg-slate-800 text-white hover:bg-slate-700 transition-colors shadow-md text-center">
+                            Visitar EMBRAPA
+                        </a>
+                        <a href="https://www.gov.br/mma/pt-br" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full text-xs font-semibold uppercase bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 transition-colors text-center">
+                            Visitar MMA
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Rodapé -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <!-- Descrição -->
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-brand-pinkDark flex items-center justify-center text-white text-sm font-bold">
+                            🌱
+                        </div>
+                        <span class="font-serif text-lg font-bold text-white tracking-wide">Agrinho 2026</span>
+                    </div>
+                    <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+                        Plataforma educacional para conscientização sobre o equilíbrio ideal entre produção agrícola forte de ponta e conservação ativa do meio ambiente de acordo com órgãos oficiais.
+                    </p>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Órgãos de Referência</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="https://www.embrapa.br" target="_blank" class="hover:text-white transition-colors">EMBRAPA (Pesquisa)</a></li>
+                        <li><a href="https://www.gov.br/ibama/pt-br" target="_blank" class="hover:text-white transition-colors">IBAMA (Fiscalização)</a></li>
+                        <li><a href="https://www.gov.br/mma/pt-br" target="_blank" class="hover:text-white transition-colors">MMA (Políticas Públicas)</a></li>
+                    </ul>
+                </div>
+
+                <!-- Informações do Projeto -->
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">Iniciativa Educacional</h4>
+                    <p class="text-xs text-slate-400">
+                        Desenvolvido como projeto educacional de conscientização para o Agrinho: "Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente".
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-slate-900 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 - Futuro Sustentável. Projeto educacional focado em sustentabilidade.</p>
+                <div class="flex gap-4">
+                    <span>Sua participação faz a diferença. 🌍</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Interatividade -->
+    <script>
+        // Menu de navegação Mobile
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- SISTEMA INTERATIVO DO SIMULADOR DE EQUILÍBRIO ---
+        function atualizarSimulador() {
+            const sliderProd = document.getElementById('sliderProd');
+            const sliderPres = document.getElementById('sliderPres');
+            
+            const valProd = parseInt(sliderProd.value);
+            const valPres = parseInt(sliderPres.value);
+
+            // Atualiza labels numéricos
+            document.getElementById('valProd').innerText = valProd + "%";
+            document.getElementById('valPres').innerText = valPres + "%";
+
+            // Atualiza status text
+            document.getElementById('statusProducao').innerText = obterStatusFisico(valProd);
+            document.getElementById('statusConservacao').innerText = obterStatusFisico(valPres);
+
+            // Altera ícone da balança se houver grande desequilíbrio
+            const balancaIcon = document.getElementById('balancaIcon');
+            const diferenca = valProd - valPres;
+
+            if (Math.abs(diferenca) < 15) {
+                balancaIcon.className = "fa-solid fa-scale-balanced text-brand-pinkDark";
+            } else if (diferenca >= 15) {
+                balancaIcon.className = "fa-solid fa-scale-unbalanced text-yellow-600";
+            } else {
+                balancaIcon.className = "fa-solid fa-scale-unbalanced-flip text-green-600";
+            }
+
+            // Lógica de Diagnósticos Reais
+            const diagEmoji = document.getElementById('diagEmoji');
+            const diagTitulo = document.getElementById('diagTitulo');
+            const diagTxt = document.getElementById('diagTxt');
+            const caixaFeedback = document.getElementById('caixaFeedback');
+
+            // Caso 1: Equilíbrio Perfeito e Saudável (De 45% a 55% em ambos)
+            if (valProd >= 40 && valProd <= 60 && valPres >= 40 && valPres <= 60) {
+                caixaFeedback.className = "mt-8 p-5 rounded-2xl bg-brand-pinkLight border border-brand-pinkMedium/60 transition-all duration-300";
+                diagEmoji.innerText = "🌟";
+                diagTitulo.innerText = "Sustentabilidade Plena (Recomendado Embrapa & MMA)";
+                diagTxt.innerText = "Parabéns! Você alcançou o equilíbrio perfeito do Agrinho. A produção de alimentos é abundante graças à rotação de culturas e ao manejo do solo. Ao mesmo tempo, as APPs e matas ciliares protegem a água de irrigação.";
+            }
+            // Caso 2: Exploração excessiva, perigo ambiental
+            else if (valProd > 60 && valPres < 40) {
+                caixaFeedback.className = "mt-8 p-5 rounded-2xl bg-red-50 border border-red-200 transition-all duration-300";
+                diagEmoji.innerText = "⚠️";
+                diagTitulo.innerText = "Alto Risco de Exaustão de Recursos (Alerta MMA/IBAMA)";
+                diagTxt.innerText = "Cuidado! A produção desenfreada sem investimento em preservação esgota o solo. No curto prazo a colheita é excelente, mas no médio prazo haverá assoreamento de nascentes, falta de água para lavouras e multas pesadas por parte do IBAMA.";
+            }
+            // Caso 3: Preservação pura e produção inativa
+            else if (valProd < 40 && valPres > 60) {
+                caixaFeedback.className = "mt-8 p-5 rounded-2xl bg-slate-100 border border-slate-300 transition-all duration-300";
+                diagEmoji.innerText = "🏡";
+                diagTitulo.innerText = "Insegurança Alimentar e Econômica";
+                diagTxt.innerText = "Preservar em excesso absoluto sem utilizar a tecnologia poupa-terra para colher impede o desenvolvimento do país. É preciso alimentar a população e exportar com responsabilidade. A ciência tropical da Embrapa serve exatamente para permitir a produção inteligente.";
+            }
+            // Outros Casos Mistos de Alerta
+            else {
+                caixaFeedback.className = "mt-8 p-5 rounded-2xl bg-yellow-50 border border-yellow-200 transition-all duration-300";
+                diagEmoji.innerText = "⚖️";
+                diagTitulo.innerText = "Equilíbrio Instável";
+                diagTxt.innerText = "Seus níveis de cultivo ou conservação estão flutuando. Certifique-se de usar bioinsumos e planejamento agroflorestal para manter as taxas econômicas saudáveis sem agredir as bacias hidrográficas.";
+            }
+        }
+
+        function obterStatusFisico(valor) {
+            if (valor < 30) return "Baixa/Insuficiente";
+            if (valor >= 30 && valor <= 70) return "Moderada/Estável";
+            return "Intensa/Alta";
+        }
+
+
+        // --- SISTEMA INTERATIVO DO QUIZ ---
+        const perguntas = [
+            {
+                pergunta: "Qual dessas instituições é a principal responsável pela pesquisa e desenvolvimento de tecnologias sustentáveis para o campo no Brasil?",
+                alternativas: [
+                    "A) IBAMA",
+                    "B) EMBRAPA",
+                    "C) Ministério do Desenvolvimento Urbano",
+                    "D) Conselho Federal de Educação"
+                ],
+                correta: 1
+            },
+            {
+                pergunta: "O que significa a sigla ILPF, uma das estratégias de preservação e produtividade mais recomendadas?",
+                alternativas: [
+                    "A) Integração Lavoura, Pecuária e Floresta",
+                    "B) Isolamento de Lavoura Próximo a Floresta",
+                    "C) Indústria Leve de Plantas e Ferramentas",
+                    "D) Irrigação Livre por Pressão de Fontes"
+                ],
+                correta: 0
+            },
+            {
+                pergunta: "Qual ferramenta legal brasileira, controlada pelo MMA/IBAMA, mapeia e monitora as propriedades rurais georreferenciadas do país?",
+                alternativas: [
+                    "A) CPF Agrícola",
+                    "B) CAR (Cadastro Ambiental Rural)",
+                    "C) Imposto de Importação de Solo",
+                    "D) Manual do Produtor da ONU"
+                ],
+                correta: 1
+            },
+            {
+                pergunta: "O uso de bioinsumos representa qual prática na lavoura?",
+                alternativas: [
+                    "A) Uso intensivo de venenos químicos sintéticos",
+                    "B) Utilização de fungos, bactérias ou insetos benéficos para combate natural de pragas",
+                    "C) Plantar apenas sementes importadas de laboratórios estrangeiros",
+                    "D) Deixar o mato crescer livremente sem nenhum tipo de controle"
+                ],
+                correta: 1
+            },
+            {
+                pergunta: "Segundo dados consolidados pela Embrapa Territorial, aproximadamente qual percentual do território do Brasil é mantido sob proteção ativa?",
+                alternativas: [
+                    "A) Apenas 5%, pois o restante é asfalto e cidades",
+                    "B) Cerca de 66%, mantendo expressiva vegetação nativa preservada",
+                    "C) Quase 99%, impedindo o desenvolvimento industrial do agronegócio",
+                    "D) Menos de 10%, concentrados somente no meio da floresta amazônica"
+                ],
+                correta: 3
+            }
+        ];
+
+        let perguntaAtual = 0;
+        let acertos = 0;
+
+        function carregarPergunta() {
+            if (perguntaAtual < perguntas.length) {
+                // Atualiza progresso
+                const porcentagem = ((perguntaAtual + 1) / perguntas.length) * 100;
+                document.getElementById('progressoQuiz').style.width = porcentagem + "%";
+
+                // Atualiza números e pergunta
+                document.getElementById('numPergunta').innerText = `Pergunta ${perguntaAtual + 1} de ${perguntas.length}`;
+                document.getElementById('textoPergunta').innerText = perguntas[perguntaAtual].pergunta;
+
+                // Limpa e desenha alternativas
+                const container = document.getElementById('alternativasContainer');
+                container.innerHTML = "";
+
+                perguntas[perguntaAtual].alternativas.forEach((alt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-brand-pinkMedium hover:bg-brand-pinkLight/30 transition-all text-sm font-medium";
+                    btn.innerText = alt;
+                    btn.onclick = () => responder(idx);
+                    container.appendChild(btn);
+                });
+            } else {
+                exibirResultado();
+            }
+        }
+
+        function responder(indiceSelecionado) {
+            const correta = perguntas[perguntaAtual].correta;
+            if (indiceSelecionado === correta) {
+                acertos++;
+            }
+            perguntaAtual++;
+            carregarPergunta();
+        }
+
+        function exibirResultado() {
+            document.getElementById('perguntaArea').classList.add('hidden');
+            const resArea = document.getElementById('resultadoArea');
+            resArea.classList.remove('hidden');
+
+            document.getElementById('scoreTexto').innerText = `${acertos} / ${perguntas.length}`;
+
+            const msgDesempenho = document.getElementById('msgDesempenho');
+            if (acertos === perguntas.length) {
+                msgDesempenho.innerText = "Excelente! Você é um verdadeiro guardião do agro sustentável e um orgulho para o projeto Agrinho.";
+            } else if (acertos >= 3) {
+                msgDesempenho.innerText = "Muito bom! Você possui sólidos conhecimentos e entende bem o equilíbrio que precisamos.";
+            } else {
+                msgDesempenho.innerText = "Que tal ler um pouco mais sobre as soluções sustentáveis da EMBRAPA e MMA e tentar de novo?";
+            }
+        }
+
+        function reiniciarQuiz() {
+            perguntaAtual = 0;
+            acertos = 0;
+            document.getElementById('resultadoArea').classList.add('hidden');
+            document.getElementById('perguntaArea').classList.remove('hidden');
+            carregarPergunta();
+        }
+
+        // Executa inicialização assim que a página estiver carregada
+        window.onload = function() {
+            atualizarSimulador();
+            carregarPergunta();
+        };
+    </script>
+</body>
+</html>
